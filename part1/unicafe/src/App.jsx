@@ -11,6 +11,15 @@ const Statistics = ({good, neutral, bad}) => {
 	const average = all === 0 ? 0 : (good - bad) / all
 	const positive = all === 0 ? 0 : good / all * 100
 
+	if (all === 0) {
+		return (
+			<>
+				<Header headerText="statistics" />
+			<p>No feedback given</p>
+			</>
+		)
+	}
+
 	return (
 		<>
 			<Header headerText="statistics" />
