@@ -15,7 +15,7 @@ const Statistics = ({good, neutral, bad}) => {
 		return (
 			<>
 				<Header headerText="statistics" />
-			<p>No feedback given</p>
+				<p>No feedback given</p>
 			</>
 		)
 	}
@@ -23,13 +23,23 @@ const Statistics = ({good, neutral, bad}) => {
 	return (
 		<>
 			<Header headerText="statistics" />
-			<p>good {good}</p>
-			<p>neutral {neutral}</p>
-			<p>bad {bad}</p>
-			<p>all {all}</p>
-			<p>average {average}</p>
-			<p>positive {positive} %</p>
+			<StatisticLine text="good" value={good} />
+			<StatisticLine text="neutral" value={neutral} />
+			<StatisticLine text="bad" value={bad} />
+			<StatisticLine text="all" value={all} />
+			<StatisticLine text="average" value={average} />
+			<StatisticLine text="positive" value={`${positive} %`} />
 		</>
+	)
+}
+
+const StatisticLine = ({text, value}) => {
+	return <p>{text} {value}</p>
+}
+
+const Button = ({text, onClick}) => {
+	return (
+		<button onClick={onClick}>{text}</button>
 	)
 }
 
@@ -41,9 +51,9 @@ const App = () => {
 	return (
 		<div>
 			<Header headerText="give feedback" />
-			<button onClick={() => setGood(good + 1)}>good</button>
-			<button onClick={() => setNeutral(neutral + 1)}>neutral</button>
-			<button onClick={() => setBad(bad + 1)}>bad</button>
+			<Button text="good" onClick={() => setGood(good + 1)} />
+			<Button text="neutral" onClick={() => setNeutral(neutral + 1)} />
+			<Button text="bad" onClick={() => setBad(bad + 1)} />
 			<Statistics good={good} neutral={neutral} bad={bad} />
 		</div>
 	)
