@@ -23,13 +23,27 @@ const App = () => {
 		newVotes[selected] += 1
 		setVotes(newVotes)
 	}
+	const getMostVotedIndex = () => {
+		let voteIndex = 0
+		for (let i = 1; i < votes.length; i++) {
+			if (votes[i] > votes[voteIndex]) {
+				voteIndex = i
+			}
+		}
+		return voteIndex
+	}
+	const mostVoted = getMostVotedIndex()
 
 	return (
 		<div>
+			<h1>Anecdote of the day</h1>
 			<p>{anecdotes[selected]}</p>
 			<p>has {votes[selected]} votes</p>
 			<button onClick={handleVoteClick}>vote</button>
 			<button onClick={handleNextClick}>next anecdote</button>
+			<h1>Anecdote with most votes</h1>
+			<p>{anecdotes[mostVoted]}</p>
+			<p>has {votes[mostVoted]} votes</p>
 		</div>
 	)
 }
