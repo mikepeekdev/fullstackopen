@@ -17,10 +17,7 @@ const Part = ({ part }) => (
 const Total = ({ total }) => <strong>total of {total} exercises</strong>
 
 const Course = ({ course }) => {
-	let total = 0
-	course.parts.forEach(part => {
-		total += part.exercises
-	})
+	const total = course.parts.reduce((s, p) => s + p.exercises, 0)
 
 	return (
 		<div>
