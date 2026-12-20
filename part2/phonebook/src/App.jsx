@@ -6,6 +6,7 @@ const App = () => {
 	])
 	const [newName, setNewName] = useState('')
 	const [newNumber, setNewNumber] = useState('')
+	const [searchText, setSearchText] = useState('')
 
 	const addPerson = event => {
 		event.preventDefault()
@@ -27,12 +28,27 @@ const App = () => {
 		setNewNumber('')
 	}
 
+	const handleSearchChange = event => setSearchText(event.target.value)
 	const handleNameChange = event => setNewName(event.target.value)
 	const handleNumberChange = event => setNewNumber(event.target.value)
+
+	const visiblePersons = persons.filter(person =>
+		person.name.toLowerCase().includes(searchText.toLowerCase()),
+	)
+	const personsContent = visiblePersons.map(person => (
+		<p key={person.name}>
+			{person.name} {person.number}
+		</p>
+	))
 
 	return (
 		<div>
 			<h2>Phonebook</h2>
+			<div>
+				filter shown with{' '}
+				<input value={searchText} onChange={handleSearchChange} />
+			</div>
+			<h2>add a new</h2>
 			<form onSubmit={addPerson}>
 				<div>
 					name: <input value={newName} onChange={handleNameChange} />
@@ -45,11 +61,7 @@ const App = () => {
 				</div>
 			</form>
 			<h2>Numbers</h2>
-			{persons.map(person => (
-				<p key={person.name}>
-					{person.name} {person.number}
-				</p>
-			))}
+			{personsContent}
 		</div>
 	)
 }
